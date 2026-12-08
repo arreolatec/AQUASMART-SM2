@@ -36,7 +36,7 @@
     <div class="carousel-item active">
       <img src="https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?cs=srgb&dl=pexels-pixabay-416528.jpg&fm=jpg" alt="DATOS Y CÁLCULO" class="d-block  w-100 carousel-img" style="width:100%">
       <div class="carousel-caption">
-        <h3 class="text-dark bg-#1a6b79">PESO Y ACTIVIDAD</h3>
+        <h3 class="text-dark bg-#1a6b79">PESO Y NIVEL DE ACTIVIDAD</h3>
         <p class="text-dark bg-#1a6b79">Tu peso en kilogramos ayuda a ajustar cuánta agua necesita tu cuerpo hoy</p>
       </div>
     </div>
@@ -77,5 +77,95 @@
   <p>Esta calculadora estima cuántos vasos de agua de 250 ml necesitas tomar al día según tu peso y tu nivel de actividad física o calor, para que luego lleves tu avance paso a paso en el contador. </p>
 </div>
 </body>
-<link rel="stylesheet" href="style.css">
+</body>
+<div class="container-fluid mt-3">
+  <h5>¿Por que es importante estar hidratado?</h5>
+  <p>De acuerdo a la Organización Mundial de la Salud (OMS), el agua es esencial para el cuerpo humano en cualquier etapa de la vida porque ayuda a regular la temperatura corporal, manteniendo la piel hidratada y elástica, lubricando articulaciones y órganos y manteniendo una buena digestión.
+
+El sector salud destaca que una de las consecuencias adversas por una ingesta inadecuada de agua es la deshidratación, cuyos síntomas dependen del grado de deficiencia del agua pero que, de manera general, presentan mareos, dolor de cabeza, debilidad y fatiga, boca seca y falta de apetito.
+
+En personas sedentarias o moderadamente activas y bajo condiciones normales de temperatura, el cuerpo pierde agua a través de la orina, heces, respiración y sudoración. Al aumentar la actividad física y en condiciones de diferente temperatura el sudor contribuye a la pérdida de agua corporal. </p>
+</div>
+<div class="container-fluid mt-3">
+  <h4>Los adultos mayores de 60 años tienen mayor riesgo de deshidratación por diversas razones, como la disminución natural de la seda y los cambios en la composición corporal. Además, suelen tomar diuréticos y otros medicamentos que provocan la pérdida de líquidos. Por ello, beber suficiente agua se vuelve aún más importante a medida que envejecemos.
+
+Si te cuesta beber ocho vasos de agua de 240 ml al día, la cantidad recomendada por muchos expertos en salud, aquí tienes 10 buenas razones para mantenerte hidratado.</h4>
+  
+</div>
+</body>
+</body>
+<h2>Calculadora de agua diaria</h2>
+
+  <label>Sexo:</label>
+  <select id="sexo">
+    <option value="mujer">Mujer</option>
+    <option value="hombre">Hombre</option>
+  </select>
+  <br><br>
+
+  <label>Edad (años):</label>
+  <input type="number" id="edad" min="1" max="120">
+  <br><br>
+
+  <label>Peso (kg):</label>
+  <input type="number" id="peso" min="1" step="any">
+  <br><br>
+
+  <label>Altura (cm):</label>
+  <input type="number" id="altura" min="30" max="250">
+  <br><br>
+
+  <label>Nivel de actividad:</label>
+  <select id="actividad">
+    <option value="0">Ligera (+0 ml)</option>
+    <option value="400">Moderada (+400 ml)</option>
+    <option value="750">Intensa (+750 ml)</option>
+  </select>
+  <br><br>
+
+  <button onclick="calcularAgua()">Calcular</button>
+
+  <p id="resultadoMl">Mililitros al día: 0 ml</p>
+  <p id="resultadoVasos">Vasos de 250 ml al día: 0 vasos</p>
+
+  <script>
+    function calcularAgua() {
+      const sexo = document.getElementById("sexo").value;
+      const edad = Number(document.getElementById("edad").value);
+      const peso = Number(document.getElementById("peso").value);
+      const altura = Number(document.getElementById("altura").value);
+      const actividad = Number(document.getElementById("actividad").value);
+
+      if (peso <= 0 || edad <= 0 || altura <= 0) {
+        alert("Ingresa edad, peso y altura válidos.");
+        return;
+      }
+
+      // Base por peso (35 ml/kg) + ajuste ligero por sexo y edad + actividad física
+      let ml = (peso * 35) + actividad;
+
+      if (sexo === "hombre") {
+        ml += 250;
+      }
+
+      if (edad >= 55) {
+        ml -= 150;
+      }
+
+      // Pequeño ajuste según estatura (referencia 165 cm)
+      ml += Math.round((altura - 165) * 2);
+
+      // Evita valores negativos si alguien pone datos extremos
+      ml = Math.max(500, Math.round(ml));
+
+      const vasos = Math.ceil(ml / 250);
+
+      document.getElementById("resultadoMl").textContent = "Mililitros al día: " + ml + " ml";
+      document.getElementById("resultadoVasos").textContent = "Vasos de 250 ml al día: " + vasos + " vasos";
+    }
+  </script>
+
+
+</body>
+<link rel="stylesheet" href="css/style.css">
 </html>
