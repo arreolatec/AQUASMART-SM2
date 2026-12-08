@@ -18,9 +18,18 @@
     height: 400px;
     
   }
+  .caja-seccion {
+    border: 2px solid #1a6b79;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 860px;
+    background-color: #ffffff;
+  }
 </style>
 <body>
 
+<div class="caja-seccion">
 <!-- Carousel -->
 <div id="demo" class="carousel slide" data-bs-ride="carousel">
 
@@ -64,20 +73,23 @@
     <span class="carousel-control-next-icon"></span>
   </button>
 </div>
+</div>
 
+<div class="caja-seccion">
 <div class="container-fluid mt-3">
   <h3>CALCULADORA AQUASMART</h3>
   <p>Con esta calculadora de agua diaria introduces tu sexo, tu edad, tu peso, tu altura y tu nivel de actividad, y obtienes cuántos mililitros y cuántos vasos de agua deberías beber al día. La pregunta “¿cuánta agua hay que beber al día?” es una de las más repetidas en salud y nutrición, y también una de las peor respondidas cuando se reduce a una cifra única para todo el mundo. </p>
 </div>
+</div>
 
-</body>
-</body>
+<div class="caja-seccion">
 <div class="container-fluid mt-3">
   <h5>¿Para qué sirve esta calculadora?</h5>
   <p>Esta calculadora estima cuántos vasos de agua de 250 ml necesitas tomar al día según tu peso y tu nivel de actividad física o calor, para que luego lleves tu avance paso a paso en el contador. </p>
 </div>
-</body>
-</body>
+</div>
+
+<div class="caja-seccion">
 <div class="container-fluid mt-3">
   <h5>¿Por que es importante estar hidratado?</h5>
   <p>De acuerdo a la Organización Mundial de la Salud (OMS), el agua es esencial para el cuerpo humano en cualquier etapa de la vida porque ayuda a regular la temperatura corporal, manteniendo la piel hidratada y elástica, lubricando articulaciones y órganos y manteniendo una buena digestión.
@@ -86,14 +98,18 @@ El sector salud destaca que una de las consecuencias adversas por una ingesta in
 
 En personas sedentarias o moderadamente activas y bajo condiciones normales de temperatura, el cuerpo pierde agua a través de la orina, heces, respiración y sudoración. Al aumentar la actividad física y en condiciones de diferente temperatura el sudor contribuye a la pérdida de agua corporal. </p>
 </div>
+</div>
+
+<div class="caja-seccion">
 <div class="container-fluid mt-3">
   <h4>Los adultos mayores de 60 años tienen mayor riesgo de deshidratación por diversas razones, como la disminución natural de la seda y los cambios en la composición corporal. Además, suelen tomar diuréticos y otros medicamentos que provocan la pérdida de líquidos. Por ello, beber suficiente agua se vuelve aún más importante a medida que envejecemos.
 
 Si te cuesta beber ocho vasos de agua de 240 ml al día, la cantidad recomendada por muchos expertos en salud, aquí tienes 10 buenas razones para mantenerte hidratado.</h4>
   
 </div>
-</body>
-</body>
+</div>
+
+<div class="caja-seccion">
 <h2>Calculadora de agua diaria</h2>
 
   <label>Sexo:</label>
@@ -164,7 +180,7 @@ Si te cuesta beber ocho vasos de agua de 240 ml al día, la cantidad recomendada
       document.getElementById("resultadoVasos").textContent = "Vasos de 250 ml al día: " + vasos + " vasos";
     }
   </script>
-
+</div>
 
 </body>
 <link rel="stylesheet" href="style.css">
